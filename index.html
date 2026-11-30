@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090c14" id="metaThemeColor" />
+
+  <title id="pageTitle">راوي الشمال | RAWI AL-SHAMAL</title>
+  <meta name="description" id="metaDesc" content="المنصة الرسمية للكاتب والمطور راوي الشمال — متجر الكتب الرقمية، معرض المشاريع التقنية، المقالات، ورعاية المحتوى الأدبي والتقني." />
+
+  <!-- Open Graph / منصات التواصل -->
+  <meta property="og:type" content="website" id="ogType" />
+  <meta property="og:title" content="راوي الشمال | RAWI AL-SHAMAL" id="ogTitle" />
+  <meta property="og:description" content="المنصة الرسمية للكاتب والمطور راوي الشمال — كتب رقمية، مشاريع تقنية، ومنشورات." id="ogDesc" />
+  <meta property="og:url" content="https://rawi-ye.com/" id="ogUrl" />
+  <meta property="og:site_name" content="RAWI AL-SHAMAL" />
+
+  <!-- Schema.org للمنتجات الرقمية والمتجر (يتحدث ديناميكياً لكل كتاب) -->
+  <script type="application/ld+json" id="dynamicSchema">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "راوي الشمال",
+    "alternateName": "RAWI AL-SHAMAL",
+    "url": "https://rawi-ye.com/",
+    "jobTitle": "كاتب ومطور ويب"
+  }
+  </script>
+
+  <!-- الخطوط: IBM Plex Sans Arabic + Outfit للهيدر الإنجليزي -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- بوابة الدفع الرسمية PayPal (دعم حساب PayPal والبطاقات البنكية مباشرة) -->
+  <script src="https://www.paypal.com/sdk/js?client-id=BAAtZhntODTiYKQYoOhymB2XSHD6m_OST_3ZyIOYXQp-RgPuJtkPixD7yL5zaNY5s64OAdXwimvEZUcWp0&currency=USD&intent=capture&enable-funding=card" defer></script>
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- خلفية الأجواء الزجاجية المتحركة -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- الهيدر العلوي النحيف جداً: يحتوي على الاسم بالإنجليزية فقط -->
+  <header class="slim-header" role="banner">
+    <a href="./" class="brand-en" id="brandHomeLink" aria-label="RAWI AL-SHAMAL Home">
+      RAWI AL-SHAMAL
+    </a>
+  </header>
+
+  <!-- حاوية الإشعارات العائمة -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- المحتوى الرئيسي المتغير حسب الصفحة -->
+  <main class="app-shell" id="appRoot" role="main">
+    <div class="loading-stage" id="initialLoader">
+      <div class="glass-spinner"></div>
+      <p>جاري تجهيز منصة راوي الشمال...</p>
+    </div>
+  </main>
+
+  <!-- التذييل النظيف -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-inner glass-panel">
+      <div class="footer-brand">
+        <span class="footer-ar">راوي الشمال</span>
+        <span class="footer-dot">•</span>
+        <span class="footer-en">RAWI AL-SHAMAL</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="text-link" data-nav="support">دعم راوي الشمال</button>
+        <button type="button" class="text-link" data-nav="legal">الشروط والمنتجات الرقمية</button>
+        <button type="button" class="text-link" data-nav="account">استعادة مشترياتي</button>
+      </div>
+      <p class="footer-copy" id="footerCopy">© جميع الحقوق محفوظة لراوي الشمال</p>
+    </div>
+  </footer>
+
+  <!-- شريط التنقل السفلي العائم بأسلوب One UI 9 + Apple Liquid Glass -->
+  <nav class="floating-dock" aria-label="التنقل الرئيسي">
+    <button type="button" class="dock-btn active" data-nav="home" aria-label="الرئيسية">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button type="button" class="dock-btn" data-nav="store" aria-label="المتجر">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>المتجر</span>
+    </button>
+    <button type="button" class="dock-btn" data-nav="projects" aria-label="الأعمال">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg>
+      <span>الأعمال</span>
+    </button>
+    <button type="button" class="dock-btn" data-nav="posts" aria-label="المنشورات">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>المنشورات</span>
+    </button>
+    <button type="button" class="dock-btn" id="openCartBtn" aria-label="سلة المشتريات">
+      <span class="dock-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <em class="cart-badge hidden" id="cartBadge">0</em>
+      </span>
+      <span>السلة</span>
+    </button>
+    <button type="button" class="dock-btn" id="openMenuBtn" aria-label="القائمة والحساب">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+      <span>المزيد</span>
+    </button>
+  </nav>
+
+  <!-- درج القائمة السريعة والكشف التدريجي والحساب -->
+  <div class="sheet-backdrop hidden" id="menuSheetBackdrop">
+    <aside class="glass-sheet" id="menuSheet" role="dialog" aria-modal="true" aria-label="القائمة والحساب">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3>الاستكشاف والحساب</h3>
+        <button type="button" class="icon-close" data-close-sheet="menuSheetBackdrop" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="sheet-body" id="menuSheetBody"></div>
+    </aside>
+  </div>
+
+  <!-- درج سلة المشتريات والدفع الموثق -->
+  <div class="sheet-backdrop hidden" id="cartSheetBackdrop">
+    <aside class="glass-sheet glass-sheet-lg" id="cartSheet" role="dialog" aria-modal="true" aria-label="سلة المشتريات">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3>سلة المشتريات</h3>
+        <button type="button" class="icon-close" data-close-sheet="cartSheetBackdrop" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="sheet-body" id="cartSheetBody"></div>
+    </aside>
+  </div>
+
+  <!-- نافذة التحميل التكتيكي بشريط التقدم -->
+  <div class="modal-backdrop hidden" id="downloadModalBackdrop">
+    <div class="glass-modal" role="dialog" aria-modal="true" aria-label="تحميل الكتاب">
+      <div class="modal-head">
+        <h3 id="dlModalTitle">تجهيز التحميل</h3>
+        <button type="button" class="icon-close" id="closeDownloadModal" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body" id="dlModalBody">
+        <div class="dl-visual">
+          <div class="dl-ring" id="dlRing">
+            <span id="dlPercentText">0%</span>
+          </div>
+          <p class="dl-status" id="dlStatusText">جاري التحقق من صلاحية الرابط الآمن...</p>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="dlProgressFill" style="width: 0%"></div>
+        </div>
+        <div class="dl-actions" id="dlFallbackActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
