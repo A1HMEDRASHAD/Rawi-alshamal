@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090c14" id="metaThemeColor" />
+  <meta name="theme-color" content="#eef3fb" />
 
   <title id="pageTitle">راوي الشمال | RAWI AL-SHAMAL</title>
   <meta name="description" id="metaDesc" content="المنصة الرسمية للكاتب والمطور راوي الشمال — متجر الكتب الرقمية، معرض المشاريع التقنية، المقالات، ورعاية المحتوى الأدبي والتقني." />
@@ -32,18 +32,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- بوابة الدفع الرسمية PayPal (دعم حساب PayPal والبطاقات البنكية مباشرة) -->
-  <script src="https://www.paypal.com/sdk/js?client-id=BAAtZhntODTiYKQYoOhymB2XSHD6m_OST_3ZyIOYXQp-RgPuJtkPixD7yL5zaNY5s64OAdXwimvEZUcWp0&currency=USD&intent=capture&enable-funding=card" defer></script>
+  <!-- مشغل نافذة الدفع المدمجة من Lemon Squeezy -->
+  <script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
 
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
 
-  <!-- خلفية الأجواء الزجاجية المتحركة -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+  <!-- خلفية النقوش الهندسية اليمنية الحية والزجاج اللؤلؤي -->
+  <div class="yemeni-backdrop" aria-hidden="true">
+    <div class="pearl-glow glow-1"></div>
+    <div class="pearl-glow glow-2"></div>
+    <div class="yemeni-motif-layer motif-primary"></div>
+    <div class="yemeni-motif-layer motif-secondary"></div>
   </div>
 
   <!-- الهيدر العلوي النحيف جداً: يحتوي على الاسم بالإنجليزية فقط -->
@@ -56,7 +57,7 @@
   <!-- حاوية الإشعارات العائمة -->
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
-  <!-- المحتوى الرئيسي المتغير حسب الصفحة -->
+  <!-- المحتوى الرئيسي -->
   <main class="app-shell" id="appRoot" role="main">
     <div class="loading-stage" id="initialLoader">
       <div class="glass-spinner"></div>
@@ -75,7 +76,6 @@
       <div class="footer-links">
         <button type="button" class="text-link" data-nav="support">دعم راوي الشمال</button>
         <button type="button" class="text-link" data-nav="legal">الشروط والمنتجات الرقمية</button>
-        <button type="button" class="text-link" data-nav="account">استعادة مشترياتي</button>
       </div>
       <p class="footer-copy" id="footerCopy">© جميع الحقوق محفوظة لراوي الشمال</p>
     </div>
@@ -99,56 +99,37 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
       <span>المنشورات</span>
     </button>
-    <button type="button" class="dock-btn" id="openCartBtn" aria-label="سلة المشتريات">
-      <span class="dock-icon-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-        <em class="cart-badge hidden" id="cartBadge">0</em>
-      </span>
-      <span>السلة</span>
-    </button>
-    <button type="button" class="dock-btn" id="openMenuBtn" aria-label="القائمة والحساب">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+    <button type="button" class="dock-btn" id="openMenuBtn" aria-label="الاستكشاف">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/></svg>
       <span>المزيد</span>
     </button>
   </nav>
 
-  <!-- درج القائمة السريعة والكشف التدريجي والحساب -->
+  <!-- درج الاستكشاف السريع (كشف تدريجي) -->
   <div class="sheet-backdrop hidden" id="menuSheetBackdrop">
-    <aside class="glass-sheet" id="menuSheet" role="dialog" aria-modal="true" aria-label="القائمة والحساب">
+    <aside class="glass-sheet" id="menuSheet" role="dialog" aria-modal="true" aria-label="الاستكشاف السريع">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <h3>الاستكشاف والحساب</h3>
+        <h3>أقسام المنصة</h3>
         <button type="button" class="icon-close" data-close-sheet="menuSheetBackdrop" aria-label="إغلاق">✕</button>
       </div>
       <div class="sheet-body" id="menuSheetBody"></div>
     </aside>
   </div>
 
-  <!-- درج سلة المشتريات والدفع الموثق -->
-  <div class="sheet-backdrop hidden" id="cartSheetBackdrop">
-    <aside class="glass-sheet glass-sheet-lg" id="cartSheet" role="dialog" aria-modal="true" aria-label="سلة المشتريات">
-      <div class="sheet-handle"></div>
-      <div class="sheet-head">
-        <h3>سلة المشتريات</h3>
-        <button type="button" class="icon-close" data-close-sheet="cartSheetBackdrop" aria-label="إغلاق">✕</button>
-      </div>
-      <div class="sheet-body" id="cartSheetBody"></div>
-    </aside>
-  </div>
-
-  <!-- نافذة التحميل التكتيكي بشريط التقدم -->
+  <!-- نافذة التحميل التكتيكي للكتب المجانية المباشرة -->
   <div class="modal-backdrop hidden" id="downloadModalBackdrop">
     <div class="glass-modal" role="dialog" aria-modal="true" aria-label="تحميل الكتاب">
       <div class="modal-head">
         <h3 id="dlModalTitle">تجهيز التحميل</h3>
         <button type="button" class="icon-close" id="closeDownloadModal" aria-label="إغلاق">✕</button>
       </div>
-      <div class="modal-body" id="dlModalBody">
+      <div class="modal-body">
         <div class="dl-visual">
-          <div class="dl-ring" id="dlRing">
+          <div class="dl-ring">
             <span id="dlPercentText">0%</span>
           </div>
-          <p class="dl-status" id="dlStatusText">جاري التحقق من صلاحية الرابط الآمن...</p>
+          <p class="dl-status" id="dlStatusText">جاري تجهيز رابط التنزيل...</p>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="dlProgressFill" style="width: 0%"></div>
